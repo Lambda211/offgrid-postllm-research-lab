@@ -1,0 +1,102 @@
+{
+  "probe": {
+    "K=0.5": {
+      "final_dist": 1.1920928955078125e-07,
+      "bound_holds": true
+    },
+    "K=0.8": {
+      "final_dist": 0.015111572745182886,
+      "bound_holds": true
+    },
+    "K=0.95": {
+      "final_dist": 1.109558292487335,
+      "bound_holds": true
+    },
+    "K=1.0_cex": {
+      "final_dist": 29.0,
+      "diverges": true
+    }
+  },
+  "audit": {
+    "lean_dir": "/tmp/offgrid-postllm-research-lab/labs/lean_labs/lean_lab06_frontier_theory_capstone/lean",
+    "files_audited": 5,
+    "total_declarations": 14,
+    "declarations_by_file": {
+      "NovelTheory/Audit.lean": [
+        {
+          "kind": "theorem",
+          "name": "audit_placeholder_sanity"
+        }
+      ],
+      "NovelTheory/Counterexamples.lean": [
+        {
+          "kind": "theorem",
+          "name": "nonexpansive_no_fixed_point_cex"
+        }
+      ],
+      "NovelTheory/Defs.lean": [
+        {
+          "kind": "structure",
+          "name": "VariationalFlow"
+        },
+        {
+          "kind": "def",
+          "name": "quadraticDampedFlow"
+        }
+      ],
+      "NovelTheory/Lemmas.lean": [
+        {
+          "kind": "structure",
+          "name": "FlowCore"
+        },
+        {
+          "kind": "lemma",
+          "name": "iterate_dist_decay"
+        },
+        {
+          "kind": "lemma",
+          "name": "iterate_energy_decay"
+        },
+        {
+          "kind": "lemma",
+          "name": "consecutive_step_decay"
+        }
+      ],
+      "NovelTheory/MainTheorem.lean": [
+        {
+          "kind": "structure",
+          "name": "Flow"
+        },
+        {
+          "kind": "theorem",
+          "name": "global_fixed_point_uniqueness"
+        },
+        {
+          "kind": "lemma",
+          "name": "flow_iter_dist"
+        },
+        {
+          "kind": "lemma",
+          "name": "flow_iter_energy"
+        },
+        {
+          "kind": "lemma",
+          "name": "fixed_point_iter"
+        },
+        {
+          "kind": "theorem",
+          "name": "variational_flow_stability_theorem"
+        }
+      ]
+    },
+    "blueprint_coverage": {
+      "total_nodes": 8,
+      "formalized_nodes": 8,
+      "missing_nodes": [],
+      "coverage_pct": 100.0
+    },
+    "compile_results": [],
+    "violations": [],
+    "passed": true
+  }
+}

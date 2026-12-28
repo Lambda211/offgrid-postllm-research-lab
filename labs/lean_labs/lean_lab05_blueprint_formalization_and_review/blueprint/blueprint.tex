@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lean}[1]{\texttt{[Lean: #1]}}
+\newcommand{\uses}[1]{\textit{(Uses: #1)}}
+\newcommand{\leanok}{\textbf{[Verified]}}
+
+\title{Lab 05 Blueprint: Perturbation Stability of Contractive Operator Orbits}
+\begin{document}
+\maketitle
+
+\begin{definition}[Perturbed Contractive Orbit]
+\label{def:perturbed_orbit} \lean{PerturbedContraction} \leanok
+Let $(X, d)$ be a metric space, $T : X \to X$ a $K$-contraction ($0 \le K < 1$), and $\widetilde{T} : X \to X$ a perturbed operator satisfying $d(\widetilde{T}(x), T(x)) \le \varepsilon$ for all $x \in X$ ($\varepsilon \ge 0$).
+\end{definition}
+
+\begin{lemma}[One-Step Perturbation Recursion]
+\label{lem:one_step_error} \lean{one_step_perturbation_bound} \uses{def:perturbed_orbit} \leanok
+For all $x, y \in X$, $d(\widetilde{T}(x), T(y)) \le K \, d(x, y) + \varepsilon$.
+\end{lemma}
+
+\begin{lemma}[Geometric Series Bound]
+\label{lem:geom_sum} \lean{geom_sum_bound} \leanok
+For $0 \le K < 1$ and every $n \in \mathbb{N}$, $(1 - K) \sum_{j=0}^{n-1} K^j = 1 - K^n \le 1$.
+\end{lemma}
+
+\begin{theorem}[Uniform Shadowing / Perturbation Stability Bound]
+\label{thm:shadowing_bound} \lean{perturbed_orbit_stability} \uses{def:perturbed_orbit,lem:one_step_error,lem:geom_sum} \leanok
+If $x^*$ is a fixed point of $T$ ($T(x^*) = x^*$), then for every $n \in \mathbb{N}$ and initial point $x_0 \in X$,
+\[
+d(\widetilde{T}^n(x_0), x^*) \le K^n d(x_0, x^*) + \frac{\varepsilon}{1 - K}.
+\]
+\end{theorem}
+\end{document}

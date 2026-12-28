@@ -1,0 +1,75 @@
+{
+  "title": "Contractive Metric-Variational Operator Flows (Novel Theory Template)",
+  "nodes": [
+    {
+      "id": "def:flow",
+      "kind": "definition",
+      "lean_symbol": "VariationalFlow",
+      "deps": [],
+      "status": "proved"
+    },
+    {
+      "id": "def:witness",
+      "kind": "definition",
+      "lean_symbol": "quadraticDampedFlow",
+      "deps": [
+        "def:flow"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:step_contract",
+      "kind": "lemma",
+      "lean_symbol": "iterate_dist_decay",
+      "deps": [
+        "def:flow"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:energy_drop",
+      "kind": "lemma",
+      "lean_symbol": "iterate_energy_decay",
+      "deps": [
+        "def:flow"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:cauchy_step",
+      "kind": "lemma",
+      "lean_symbol": "consecutive_step_decay",
+      "deps": [
+        "lem:step_contract"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:uniqueness",
+      "kind": "theorem",
+      "lean_symbol": "global_fixed_point_uniqueness",
+      "deps": [
+        "def:flow"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:main_convergence",
+      "kind": "theorem",
+      "lean_symbol": "variational_flow_stability_theorem",
+      "deps": [
+        "lem:step_contract",
+        "lem:energy_drop",
+        "thm:uniqueness"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "cex:sharp_k_eq_1",
+      "kind": "counterexample",
+      "lean_symbol": "nonexpansive_no_fixed_point_cex",
+      "deps": [],
+      "status": "proved"
+    }
+  ]
+}

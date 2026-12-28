@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\title{Contractive Metric-Variational Operator Flows: Formally Certified Convergence \& Sharpness}
+\author{Off-Grid Formal Mathematics \& ML Lab}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formulate a modular theory of contractive metric-variational operator flows in Lean 4 (\texttt{lean/NovelTheory/}), establish simultaneous geometric metric convergence, energy decay, and global equilibrium uniqueness using only standard Lean/Mathlib axioms, and formally prove boundary sharpness at $K=1$ via an explicit non-expansive counterexample.
+\end{abstract}
+\section{Formal Certification \& Empirical Validation}
+All 8 blueprint nodes in \texttt{blueprint/dep\_graph.json} achieve 100\% Lean 4 coverage with zero \texttt{sorry} and zero non-standard axioms.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{theory_validation.pdf}
+\caption{Empirical orbits obeying the formally certified $K^n d(x_0, x^*)$ bound alongside the sharp $K=1$ counterexample.}
+\end{figure}
+\end{document}

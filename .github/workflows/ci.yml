@@ -1,0 +1,55 @@
+name: Repository & Provisioner Audit CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  audit-provisioner:
+    name: Static & Functional Provisioner Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Provisioner Auditor (bash -n, AST, heredocs, profiles, GPU auto-detect, parsers)
+        run: python3 audits/audit_provisioner.py
+
+  audit-lean-harnesses:
+    name: Lean 4 Lab Static Audits & Blueprint DAG Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Lean 4 Lab Audits & Blueprint DAGs
+        run: |
+          python3 audits/lean_harness/audit_lean_theory.py labs/lean_labs/lean_lab03_theory_architecture_and_abstraction/lean/Theory
+          python3 audits/lean_harness/audit_lean_theory.py labs/lean_labs/lean_lab05_blueprint_formalization_and_review/lean
+          python3 audits/lean_harness/audit_lean_theory.py labs/lean_labs/lean_lab06_frontier_theory_capstone/lean/NovelTheory
+          python3 labs/lean_labs/lean_lab05_blueprint_formalization_and_review/scripts/run_blueprint_audit.py
+          python3 labs/lean_labs/lean_lab06_frontier_theory_capstone/scripts/run_capstone_pipeline.py
+
+  smoke-test-ml-labs:
+    name: ML/DL Lab Harness Syntax & CPU Smoke Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight CPU test deps
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy matplotlib mlflow
+      - name: Run all 6 ML Labs (--smoke)
+        run: |
+          for lab in labs/ml_labs/lab0*; do
+            echo ">>> Smoke testing $lab"
+            python3 "$lab/src/solution.py" --smoke
+          done

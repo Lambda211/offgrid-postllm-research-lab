@@ -1,0 +1,48 @@
+{
+  "title": "Perturbation Stability of Contractive Operator Orbits",
+  "nodes": [
+    {
+      "id": "def:perturbed_orbit",
+      "kind": "definition",
+      "lean_symbol": "PerturbedContraction",
+      "deps": [],
+      "status": "proved"
+    },
+    {
+      "id": "def:witness",
+      "kind": "definition",
+      "lean_symbol": "dampedPerturbedWitness",
+      "deps": [
+        "def:perturbed_orbit"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:one_step_error",
+      "kind": "lemma",
+      "lean_symbol": "one_step_perturbation_bound",
+      "deps": [
+        "def:perturbed_orbit"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "lem:iter_inductive",
+      "kind": "lemma",
+      "lean_symbol": "perturbed_orbit_closed_form",
+      "deps": [
+        "lem:one_step_error"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "thm:shadowing_bound",
+      "kind": "theorem",
+      "lean_symbol": "perturbed_orbit_stability",
+      "deps": [
+        "lem:iter_inductive"
+      ],
+      "status": "proved"
+    }
+  ]
+}

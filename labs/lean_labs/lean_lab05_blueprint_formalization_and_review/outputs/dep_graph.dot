@@ -1,0 +1,13 @@
+digraph TheoryBlueprint {
+  rankdir=BT;
+  node [shape=box, style="rounded,filled", fontname="Helvetica"];
+  "def:perturbed_orbit" [label="def:perturbed_orbit\n(definition: PerturbedContraction)", fillcolor="#dbeafe"];
+  "def:witness" [label="def:witness\n(definition: dampedPerturbedWitness)", fillcolor="#dbeafe"];
+  "def:perturbed_orbit" -> "def:witness";
+  "lem:one_step_error" [label="lem:one_step_error\n(lemma: one_step_perturbation_bound)", fillcolor="#fef3c7"];
+  "def:perturbed_orbit" -> "lem:one_step_error";
+  "lem:iter_inductive" [label="lem:iter_inductive\n(lemma: perturbed_orbit_closed_form)", fillcolor="#fef3c7"];
+  "lem:one_step_error" -> "lem:iter_inductive";
+  "thm:shadowing_bound" [label="thm:shadowing_bound\n(theorem: perturbed_orbit_stability)", fillcolor="#dcfce7"];
+  "lem:iter_inductive" -> "thm:shadowing_bound";
+}

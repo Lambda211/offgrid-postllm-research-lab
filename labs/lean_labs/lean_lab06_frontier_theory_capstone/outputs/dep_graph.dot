@@ -1,0 +1,20 @@
+digraph TheoryBlueprint {
+  rankdir=BT;
+  node [shape=box, style="rounded,filled", fontname="Helvetica"];
+  "def:flow" [label="def:flow\n(definition: VariationalFlow)", fillcolor="#dbeafe"];
+  "def:witness" [label="def:witness\n(definition: quadraticDampedFlow)", fillcolor="#dbeafe"];
+  "def:flow" -> "def:witness";
+  "lem:step_contract" [label="lem:step_contract\n(lemma: iterate_dist_decay)", fillcolor="#fef3c7"];
+  "def:flow" -> "lem:step_contract";
+  "lem:energy_drop" [label="lem:energy_drop\n(lemma: iterate_energy_decay)", fillcolor="#fef3c7"];
+  "def:flow" -> "lem:energy_drop";
+  "lem:cauchy_step" [label="lem:cauchy_step\n(lemma: consecutive_step_decay)", fillcolor="#fef3c7"];
+  "lem:step_contract" -> "lem:cauchy_step";
+  "thm:uniqueness" [label="thm:uniqueness\n(theorem: global_fixed_point_uniqueness)", fillcolor="#dcfce7"];
+  "def:flow" -> "thm:uniqueness";
+  "thm:main_convergence" [label="thm:main_convergence\n(theorem: variational_flow_stability_theorem)", fillcolor="#dcfce7"];
+  "lem:step_contract" -> "thm:main_convergence";
+  "lem:energy_drop" -> "thm:main_convergence";
+  "thm:uniqueness" -> "thm:main_convergence";
+  "cex:sharp_k_eq_1" [label="cex:sharp_k_eq_1\n(counterexample: nonexpansive_no_fixed_point_cex)", fillcolor="#fee2e2"];
+}

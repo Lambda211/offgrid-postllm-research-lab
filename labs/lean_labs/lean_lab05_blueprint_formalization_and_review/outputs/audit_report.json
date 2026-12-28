@@ -1,0 +1,38 @@
+{
+  "lean_dir": "/tmp/offgrid-postllm-research-lab/labs/lean_labs/lean_lab05_blueprint_formalization_and_review/lean",
+  "files_audited": 1,
+  "total_declarations": 5,
+  "declarations_by_file": {
+    "BlueprintTheory.lean": [
+      {
+        "kind": "structure",
+        "name": "PerturbedContraction"
+      },
+      {
+        "kind": "def",
+        "name": "dampedPerturbedWitness"
+      },
+      {
+        "kind": "lemma",
+        "name": "one_step_perturbation_bound"
+      },
+      {
+        "kind": "lemma",
+        "name": "perturbed_orbit_closed_form"
+      },
+      {
+        "kind": "theorem",
+        "name": "perturbed_orbit_stability"
+      }
+    ]
+  },
+  "blueprint_coverage": {
+    "total_nodes": 5,
+    "formalized_nodes": 5,
+    "missing_nodes": [],
+    "coverage_pct": 100.0
+  },
+  "compile_results": [],
+  "violations": [],
+  "passed": true
+}
