@@ -11,6 +11,17 @@ Built originally for a dual-GPU **AMD Radeon AI PRO R9700 (64 GB VRAM) + 2 TB SS
 
 ---
 
+## Modular Architecture (v43 — Git & Antigravity Ready)
+
+The provisioner is cleanly decomposed so every stage and Python module can be edited, audited, and version-controlled independently while preserving the exact top-level CLI (`./scripts/setup_offgrid_postllm_lab.sh`):
+
+- **`AGENTS.md` & `.agent/rules/offgrid-lab-context.md`** — Full engineering context, resolved pitfalls, and handoff guide for VS Code / Antigravity.
+- **`scripts/setup_offgrid_postllm_lab.sh`** — Clean 61-line top-level orchestrator preserving all CLI flags and `STAGE_*=0|1` toggles.
+- **`scripts/lib/common.sh`** — Shared CLI parser, storage profiles (`dual-drive` / `single-disk`), GPU auto-detection (`amd` / `nvidia` / `cpu`), backup-first restore helpers, and `install_python_asset`.
+- **`scripts/stages/01_*.sh` .. `25_*.sh`** — 26 modular, standalone-runnable stage scripts (zero embedded Python heredocs or base64 blobs).
+- **`python/`** — All standalone Python code organized into `mcp_servers/` (incl. patched `llm_trace_proxy.py` with `NEMOCHONK_TOOL_ID_MODE=strict9`), `harvesters/`, `indexers/`, `curriculum/`, and `tools/` (incl. `test_all_mcps_verbose.py`).
+- **`labs/`** — All 12 Mastery Labs (6 ICLR/NeurIPS ML labs + 6 Lean 4 formalization labs), deployed directly by Stage 23.
+
 ## Key Capabilities
 
 - **Hardware-Flexible Provisioning (`scripts/setup_offgrid_postllm_lab.sh`):**
@@ -24,7 +35,9 @@ Built originally for a dual-GPU **AMD Radeon AI PRO R9700 (64 GB VRAM) + 2 TB SS
   - **Full-History NeurIPS (1987–2026) & ICLR (2013–2026):** ~56,500 papers, OpenReview peer reviews, PDFs, and shallow-cloned GitHub repos.
   - **Full-History arXiv (1991–2026, 43 Categories):** Math, Physics, QFT, Algebraic/Differential/Symplectic Geometry, HoTT, Optimization, Logic, Materials Science, ML (lossless LaTeX Parquet + GCS PDFs + dual-GPU BF16 Qdrant index).
   - **All ~2,588 MIT OpenCourseWare Courses (No Video):** Complete CC BY-NC-SA 4.0 lecture notes, `.tex` sources, problem sets, and exams, plus curated Open-Access textbooks and a personal drop-in book vault (`/srv/lab/books/personal/`).
-  - **Offline Kiwix ZIMs & DevDocs:** Wikipedia, StackOverflow, Math/Stats/CS StackExchange, ArchWiki, and offline API docs.
+  - **All-Time 171-Journal Volume-by-Volume OA & Paywalled DOI Catalog (Stage 25):** Invokes `scripts/harvest_journals_catalog.py` + `scripts/journals_list.json` (OpenAlex + Crossref fallback) to map every volume/issue into Open-Access URLs and paywalled reference/DOI lists, with automatic **3-layer deduplication** against your local Stage 20 arXiv vault (`manifest.sqlite`) and optional unique-OA PDF downloading.
+- **SSD → 12 TB HDD Disaster Backup & Offline-First Restore (`scripts/backup_ssd_to_hdd.sh` + `--prefer-backup` / `--offline-only`):** Snapshots models, Lean 4 vaults, Qdrant DB, toolchains, `uv` envs, `conda-pack` tarballs, Docker `.tar.zst` mirrors, VS Code extensions, and APT `.deb` caches onto `/mnt/lab-hdd/lab-data/ssd_backup`. Re-running `setup_offgrid_postllm_lab.sh` after an OS wipe restores directly from the HDD first and falls back to the internet only if an item is missing.
+- **Offline Kiwix ZIMs & DevDocs:** Wikipedia, StackOverflow, Math/Stats/CS StackExchange, ArchWiki, and offline API docs.
 - **12 Runnable Mastery Labs (`labs/`) & Audit Suite (`audits/`):** 6 ICLR/NeurIPS ML/DL labs + 6 Lean 4 infrastructure & theory-design labs with immutable evaluation scripts, matched-FLOPs/bootstrap CI harnesses, Lean axiom/sorry auditors, and GitHub Actions CI.
 
 ---
@@ -38,7 +51,10 @@ offgrid-postllm-research-lab/
 ├── CONTRIBUTING.md                        # Contribution & offline-compatibility rules
 ├── .github/workflows/ci.yml               # GitHub Actions CI (provisioner + Lean + ML audits)
 ├── scripts/
-│   ├── setup_offgrid_postllm_lab.sh       # Unified 24-stage provisioner (v39: GPU auto-detect + 2 storage profiles)
+│   ├── setup_offgrid_postllm_lab.sh       # Unified 25-stage provisioner (v42: GPU auto-detect + 2 storage profiles + HDD backup fallback)
+│   ├── backup_ssd_to_hdd.sh               # Snapshots SSD toolchains, models, Lean 4, Qdrant, Conda packs & dotfiles to 12 TB HDD
+│   ├── harvest_journals_catalog.py        # Stage 25: 171-journal volume/release OA & paywalled DOI harvester w/ arXiv dedup
+│   ├── journals_list.json                 # Curated 171-journal catalog across all 4 research domains
 │   └── setup_12tb_hdd.sh                  # 7-gate safety-checked secondary HDD formatter & systemd mounter
 ├── labs/                                  # Complete 12-Lab Mastery Suite (6 ML/DL + 6 Lean 4)
 │   ├── README.md                          # Curriculum overview & walkthrough
@@ -55,7 +71,7 @@ offgrid-postllm-research-lab/
 │   └── lean_harness/                      # audit_lean_theory.py, blueprint_dag.py, oracle_bridge.py, THEORY_DESIGN_RUBRIC.md
 └── docs/
     ├── ARCHITECTURE.md                    # Storage profiles, GPU matrix, Qdrant & MCP topology
-    └── STAGE_REFERENCE.md                 # All 24 stages, sub-toggles & storage budgets
+    └── STAGE_REFERENCE.md                 # All 25 stages, sub-toggles & storage budgets
 ```
 
 ---
@@ -137,7 +153,7 @@ Once all desired stages and smoke tests pass, seal Conda, Cargo, Cabal, `pnpm`, 
 ## Documentation & References
 
 - **[Architecture & Hardware Matrix](docs/ARCHITECTURE.md):** Dual-drive vs. single-disk layout, AMD ROCm vs. NVIDIA CUDA settings, and zero-VRAM MCP topology.
-- **[24-Stage Reference & Toggle Guide](docs/STAGE_REFERENCE.md):** Complete stage list, incremental resume flags, and disk footprints.
+- **[25-Stage Reference & Toggle Guide](docs/STAGE_REFERENCE.md):** Complete stage list, incremental resume flags, and disk footprints.
 - **[12-Lab Mastery Curriculum](labs/README.md):** Detailed syllabus for ML Labs 01–06 and Lean 4 Labs 01–06.
 - **[Audit & Reproducibility Suite](audits/README.md):** Provisioner CI auditor, ML matched-FLOPs/bootstrap CI harness, and Lean 4 axiom/DAG auditors.
 
@@ -152,7 +168,7 @@ unzip offgrid-postllm-research-lab.zip
 cd offgrid-postllm-research-lab
 git init -b main
 git add .
-git commit -m "Initial release: Off-Grid Post-LLM & Formal Math Research Lab (v39)"
+git commit -m "Initial release: Off-Grid Post-LLM & Formal Math Research Lab (v42)"
 git remote add origin git@github.com:<your-username>/offgrid-postllm-research-lab.git
 git push -u origin main
 ```

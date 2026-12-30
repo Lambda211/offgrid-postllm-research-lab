@@ -8,7 +8,7 @@ The provisioner prompts interactively at startup (or accepts `--profile dual-dri
 | :--- | :--- | :--- |
 | Active Root (`$SSD_ROOT`) | `/srv/lab` *(2 TB Boot SSD)* | `/srv/lab` *(or `--single-root <DIR>`)* |
 | Bulk Data Root (`$DATA_ROOT`) | `/mnt/lab-hdd/lab-data` *(12 TB HDD)* | `$SSD_ROOT/lab-data` *(same disk)* |
-| Unified Symlinks | `/srv/lab/{datasets,conferences,arxiv-domains,books,knowledge,caches,archives}` → `$DATA_ROOT/...` | Identical symlinks → `$SSD_ROOT/lab-data/...` |
+| Unified Symlinks | `/srv/lab/{datasets,conferences,arxiv-domains,books,journals,knowledge,caches,archives}` → `$DATA_ROOT/...` | Identical symlinks → `$SSD_ROOT/lab-data/...` |
 | Safety Guard | Hard-aborts if `$HDD_MOUNT` is unmounted or shares a block device with `/` or `/home` | Sets `ALLOW_SAME_FILESYSTEM=1` & checks free GB via `df -BG` |
 
 ## 2. Automatic GPU Detection Matrix (AMD ROCm Default vs. NVIDIA CUDA)
@@ -39,3 +39,12 @@ All search, database, and formal-verification services stay strictly on **CPU + 
 - **DevDocs (`127.0.0.1:9292`):** Offline API docs for Python, C/C++, Rust, Haskell, JS/TS, Julia.
 - **MLflow (`127.0.0.1:5000`):** SQLite backend on SSD, artifacts on `$ARCHIVE_DIR/experiments`.
 - **Lean 4 MCPs:** `lean-lsp-mcp` (with local Loogle + REPL) and `lean-explore` local backend.
+
+## 4. SSD → 12 TB HDD Disaster Backup & Offline-First Restore (v42)
+
+Run `scripts/backup_ssd_to_hdd.sh` (or `/srv/lab/scripts/backup-ssd-to-hdd.sh`) before sealing air-gap or wiping Ubuntu. It saves every SSD-resident component onto `/mnt/lab-hdd/lab-data/ssd_backup/` (plus `$CACHE_ROOT/{apt,conda_packs,docker_tarballs,vsix,installers}`) in its most practical format:
+- **Direct incremental `rsync -aHAX` mirrors** for fixed-path `/srv/lab/{models,lean,library,toolchains,envs,agents,curriculum,gamedev-workspace,scripts,workspace}` (excluding symlinks back to HDD).
+- **Relocatable `conda-pack` `.tar.gz`** tarballs for all 6 Conda environments (`lab-*`) + cached `Anaconda3-*.sh`.
+- **Zstd tarballs** for `~/.julia`, `~/.juliaup`, `~/.opam`, `~/.pixi`, `~/.config/kilo`, `~/.local/bin`, Docker images, and VS Code extensions, plus local APT `Packages.gz`.
+
+On a fresh Ubuntu install, `scripts/setup_offgrid_postllm_lab.sh` defaults to `PREFER_BACKUP=1` (restore from HDD first, internet fallback if missing) and supports `--offline-only` for 100% air-gapped recovery.

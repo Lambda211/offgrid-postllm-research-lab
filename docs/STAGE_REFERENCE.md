@@ -1,4 +1,4 @@
-# Complete 24-Stage Provisioner Reference
+# Complete 25-Stage Provisioner Reference
 
 Every stage in `scripts/setup_offgrid_postllm_lab.sh` can be toggled independently (`STAGE_*=0` or `1`) and resumed cleanly via SQLite WAL checkpoints or skip-if-exists logic.
 
@@ -23,7 +23,7 @@ Every stage in `scripts/setup_offgrid_postllm_lab.sh` can be toggled independent
 | **14** | `STAGE_KILO_UNIFIED_CONFIG` | Unified `~/.config/kilo/kilo.jsonc`, workspace `.kilo`/`.vscode` MCP configs, 5 Kilo custom modes, `AGENTS.md`, `verify-offline-search-stack.sh`, `seal-airgap-offline.sh`. |
 | **15** | `STAGE_OFFLINE_MIRRORS` | Zstd-compressed Docker images (auto-matched to AMD/NVIDIA PyTorch), Python wheelhouse, 49 offline VS Code extensions + air-gap `settings.json`. |
 
-## Pass 2 — Bulk Knowledge, Datasets, Archives, GameDev, Labs & Books (Stages 16–24, ~5.5–7.5 TB)
+## Pass 2 — Bulk Knowledge, Datasets, Archives, GameDev, Labs & Books (Stages 16–25, ~5.5–7.5 TB)
 
 | Stage | Toggle | Sub-Toggles & Est. Size |
 | :--- | :--- | :--- |
@@ -36,3 +36,4 @@ Every stage in `scripts/setup_offgrid_postllm_lab.sh` can be toggled independent
 | **22** | `STAGE_GAMEDEV_UE5_BLENDER` | `22A_BLENDER_AND_MCP`, `22B_UE5_AND_MCP`, `22C_GAMEDEV_WORKSPACE`. Blender 5.2 LTS + offline `mcp-for-blender`, UE5 Linux runtime/extractor + Unreal MCP, `game-architect` mode. |
 | **23** | `STAGE_RESEARCH_CURRICULUM` | `23A_REPRO_PACKAGES`, `23B_PAPER_TEMPLATES`, `23C_CURRICULUM_LABS`. Hydra/rliable/fvcore/calflops/SciencePlots, ICLR & NeurIPS 2026 LaTeX templates, all **12 Mastery Labs** (6 ML + 6 Lean 4). |
 | **24** | `STAGE_SCIENTIFIC_BOOKS` | `24A_OPEN_ACCESS_BOOKS`, `24B_OAPEN_BULK`, `24D_MIT_OCW` (**all ~2,588 MIT OCW courses, no video**, ~65–85 GB), `24C_SYNC_AND_INDEX_BOOKS` (personal book drop-in + dual-GPU BF16 Qdrant indexing). |
+| **25** | `STAGE_SCIENTIFIC_JOURNALS` | `25A_HARVEST_METADATA`, `25B_DOWNLOAD_OA_PDFS` (default `0`). Calls `scripts/harvest_journals_catalog.py` + `scripts/journals_list.json` (171 journals across all domains): All-time (`JOURNALS_YEAR_MIN=""`) OpenAlex/Crossref volume-by-volume OA URLs + per-journal paywalled lists (`paywalled_references.md/.csv/.bib`, ~1.4–3.3 GB metadata), local Stage-20 + global arXiv preprint rescue for paywalled papers, optional unique OA PDF downloads (~0.25–1.29 TB deduped), and `/srv/lab/scripts/harvest-journals.sh`. |

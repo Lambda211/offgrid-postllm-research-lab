@@ -8,7 +8,7 @@ Validates `scripts/setup_offgrid_postllm_lab.sh` and `scripts/setup_12tb_hdd.sh`
 - Python AST parsing across all 18 embedded `.py` servers/indexers/harvesters and 4 inline Python blocks
 - Heredoc backtick safety audit (zero unescaped command substitutions inside `cat << EOF`)
 - Embedded 12-Lab archive integrity verification (96 files)
-- Functional unit tests for `dual-drive` vs. `single-disk` storage profiles, `amd` / `nvidia` / `cpu` GPU detection, MIT OCW zero-video + zip-slip extraction, and historical NeurIPS/ICLR parsers.
+- Functional unit tests for `dual-drive` vs. `single-disk` storage profiles, `amd` / `nvidia` / `cpu` GPU detection, MIT OCW zero-video + zip-slip extraction, and historical NeurIPS/ICLR parsers, plus Stage 25 `scripts/harvest_journals_catalog.py`, `scripts/journals_list.json` (171 journals), and 3-layer arXiv deduplication.
 
 ```bash
 python3 audits/audit_provisioner.py

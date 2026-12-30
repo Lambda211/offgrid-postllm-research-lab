@@ -1,0 +1,857 @@
+[
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Annals of Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Inventiones Mathematicae",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Journal of the American Mathematical Society",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Publications Mathématiques de l'IHÉS",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Acta Mathematica",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Duke Mathematical Journal",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Journal of the European Mathematical Society",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Compositio Mathematica",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Annales Scientifiques de l'École Normale Supérieure",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Advances in Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Forum of Mathematics, Pi",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Forum of Mathematics, Sigma",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Communications on Pure and Applied Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "SIAM Review",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Foundations of Computational Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Acta Numerica",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Physical Review Letters",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Reviews of Modern Physics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Nature Physics",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Physical Review X",
+    "issn": ""
+  },
+  {
+    "category": "01_generalist_math_and_physics",
+    "name": "Nature Computational Science",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Machine Learning Research",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Transactions on Machine Learning Research",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Nature Machine Intelligence",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Machine Learning",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Artificial Intelligence",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Artificial Intelligence Research",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Transactions on Neural Networks and Learning Systems",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Neural Networks",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "International Journal of Computer Vision",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "ACM Transactions on Graphics",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Transactions on Image Processing",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Computer Graphics Forum",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Discrete & Computational Geometry",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Annals of Formalized Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Automated Reasoning",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Formalized Reasoning",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Logical Methods in Computer Science",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "ACM Transactions on Computational Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Functional Programming",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Symbolic Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Journal of Mathematical Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Annals of Pure and Applied Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Bulletin of Symbolic Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Archive for Mathematical Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Notre Dame Journal of Formal Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Studia Logica",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Reports on Mathematical Logic",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Transactions on Information Theory",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Transactions on Signal Processing",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "IEEE Journal of Selected Topics in Signal Processing",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Applied and Computational Harmonic Analysis",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Sampling Theory, Signal Processing, and Data Analysis",
+    "issn": ""
+  },
+  {
+    "category": "02_ai_ml_vision_formal_logic_sp",
+    "name": "Signal Processing",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Algebraic Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Algebraic Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Algebra & Number Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Épijournal de Géométrie Algébrique",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal für die reine und angewandte Mathematik",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Selecta Mathematica",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Mathematische Annalen",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Geometric Analysis",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Differential Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Symplectic Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Geometric and Functional Analysis",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Communications in Analysis and Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Differential Geometry and its Applications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Calculus of Variations and Partial Differential Equations",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Annals of Global Analysis and Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Information Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Entropy",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "SIAM Journal on Mathematics of Data Science",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Geometry & Topology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Algebraic & Geometric Topology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Topology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Homotopy and Related Structures",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Homology, Homotopy and Applications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Theory and Applications of Categories",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Applied Categorical Structures",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Cahiers de Topologie et Géométrie Différentielle Catégoriques",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Pure and Applied Algebra",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Higher Structures",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Compositionality",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Quantum Topology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Knot Theory and Its Ramifications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Topology and its Applications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Applied and Computational Topology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Functional Analysis",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Operator Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Noncommutative Geometry",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Integral Equations and Operator Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Spectral Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Operators and Matrices",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Documenta Mathematica",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Analysis & PDE",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Annals of PDE",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Revista Matemática Iberoamericana",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal d'Analyse Mathématique",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Fourier Analysis and Applications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Real Analysis Exchange",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Ergodic Theory and Dynamical Systems",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Communications in Partial Differential Equations",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of Number Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Acta Arithmetica",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "International Journal of Number Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal de Théorie des Nombres de Bordeaux",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Research in Number Theory",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "The Ramanujan Journal",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "International Mathematics Research Notices",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "The Annals of Probability",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "The Annals of Applied Probability",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Probability Theory and Related Fields",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Electronic Journal of Probability",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Stochastic Processes and their Applications",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "The Annals of Statistics",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Biometrika",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Journal of the American Statistical Association",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Bernoulli",
+    "issn": ""
+  },
+  {
+    "category": "03_pure_math_geom_topo_analysis_nt_prob",
+    "name": "Random Matrices: Theory and Applications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Communications in Mathematical Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of High Energy Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SciPost Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Annales Henri Poincaré",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Advances in Theoretical and Mathematical Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Letters in Mathematical Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Reviews in Mathematical Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Physical Review D",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Physical Review A",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Quantum",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Mathematical Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Geometry and Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Symmetry, Integrability and Geometry: Methods and Applications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Nonlinearity",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Physica D: Nonlinear Phenomena",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Nonlinear Science",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Communications in Number Theory and Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Mathematical Programming",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM Journal on Optimization",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Mathematics of Operations Research",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM Journal on Control and Optimization",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Optimization Theory and Applications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Computational Optimization and Applications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Mathematical Programming Computation",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Optimization Methods and Software",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Open Journal of Mathematical Optimization",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Global Optimization",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Set-Valued and Variational Analysis",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM Journal on Numerical Analysis",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Numerische Mathematik",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Mathematics of Computation",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM Journal on Scientific Computing",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM Journal on Matrix Analysis and Applications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Computational Physics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "IMA Journal of Numerical Analysis",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Computer Physics Communications",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "BIT Numerical Mathematics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "SIAM/ASA Journal on Uncertainty Quantification",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Nature Materials",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "npj Computational Materials",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Acta Materialia",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Physical Review Materials",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Computational Materials Science",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Journal of Chemical Theory and Computation",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Structural and Multidisciplinary Optimization",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Computer Methods in Applied Mechanics and Engineering",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "International Journal for Numerical Methods in Engineering",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "ACS Photonics",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Optics Express",
+    "issn": ""
+  },
+  {
+    "category": "04_math_physics_opt_numerical_materials",
+    "name": "Advanced Optical Materials",
+    "issn": ""
+  }
+]
