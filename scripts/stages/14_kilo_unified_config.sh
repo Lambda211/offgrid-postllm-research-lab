@@ -311,7 +311,7 @@ EOF
     },
     "duckdb-datasets": {
       "type": "local",
-      "command": ["$SSD_ROOT/envs/agents/bin/mcp-server-motherduck", "--db-path", ":memory:", "--query-timeout", "30"],
+      "command": ["$SSD_ROOT/envs/agents/bin/mcp-server-motherduck", "--db-path", ":memory:", "--read-write", "--query-timeout", "30"],
       "enabled": true,
       "timeout": 35000
     },
@@ -339,7 +339,7 @@ EOF
     },
     "sqlite-local": {
       "type": "local",
-      "command": ["$NODE_BIN", "$NPM_CONFIG_PREFIX/bin/mcp-server-sqlite", "--db-path", "$SSD_ROOT/workspace/mlflow.db"],
+      "command": ["$SSD_ROOT/envs/sqlite-mcp/bin/mcp-server-sqlite", "--db-path", "$SSD_ROOT/workspace/mlflow.db"],
       "enabled": true,
       "timeout": 15000
     },
@@ -370,7 +370,7 @@ EOF
     },
     "duckdb-datasets": {
       "command": "$SSD_ROOT/envs/agents/bin/mcp-server-motherduck",
-      "args": ["--db-path", ":memory:", "--query-timeout", "30"]
+      "args": ["--db-path", ":memory:", "--read-write", "--query-timeout", "30"]
     },
     "jupyter": {
       "command": "$SSD_ROOT/envs/jupyter-mcp/bin/jupyter-mcp-server",
@@ -391,8 +391,8 @@ EOF
       }
     },
     "sqlite-local": {
-      "command": "$NODE_BIN",
-      "args": ["$NPM_CONFIG_PREFIX/bin/mcp-server-sqlite", "--db-path", "$SSD_ROOT/workspace/mlflow.db"]
+      "command": "$SSD_ROOT/envs/sqlite-mcp/bin/mcp-server-sqlite",
+      "args": ["--db-path", "$SSD_ROOT/workspace/mlflow.db"]
     },
     "zotero-local": {
       "command": "$ANACONDA_DIR/envs/lab-library-mcp/bin/zotero-mcp",
@@ -429,7 +429,7 @@ EOF
     "duckdb-datasets": {
       "type": "stdio",
       "command": "$SSD_ROOT/envs/agents/bin/mcp-server-motherduck",
-      "args": ["--db-path", ":memory:", "--query-timeout", "30"]
+      "args": ["--db-path", ":memory:", "--read-write", "--query-timeout", "30"]
     },
     "local-research-library": {
       "type": "stdio",

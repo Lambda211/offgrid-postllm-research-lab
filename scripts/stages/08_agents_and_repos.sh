@@ -18,6 +18,7 @@ if [[ "$STAGE_AGENTS_AND_REPOS" -eq 1 ]]; then
     restore_from_backup "srv_lab/envs/serena-mcp" "$SSD_ROOT/envs/serena-mcp" "uv env: serena-mcp" || true
     restore_from_backup "srv_lab/envs/mlflow-mcp" "$SSD_ROOT/envs/mlflow-mcp" "uv env: mlflow-mcp" || true
     restore_from_backup "srv_lab/envs/jupyter-mcp" "$SSD_ROOT/envs/jupyter-mcp" "uv env: jupyter-mcp" || true
+    restore_from_backup "srv_lab/envs/sqlite-mcp" "$SSD_ROOT/envs/sqlite-mcp" "uv env: sqlite-mcp" || true
     restore_from_backup "srv_lab/toolchains/uv-tools" "$UV_TOOL_DIR" "uv tools (fortls)" || true
     restore_from_backup "srv_lab/toolchains/bin" "$TOOLCHAINS_ROOT/bin" "Toolchain binaries" || true
     _AGENTS_RESTORED=1
@@ -25,7 +26,7 @@ if [[ "$STAGE_AGENTS_AND_REPOS" -eq 1 ]]; then
   if [[ "$_AGENTS_RESTORED" -eq 0 && "$OFFLINE_ONLY" -ne 1 ]]; then
 
   mkdir -p "$NPM_CONFIG_PREFIX/bin"
-  for mcp_npm_pkg in     @kilocode/cli     @modelcontextprotocol/server-filesystem     @modelcontextprotocol/server-memory     @modelcontextprotocol/server-sequential-thinking     @modelcontextprotocol/server-sqlite; do
+  for mcp_npm_pkg in     @kilocode/cli     @modelcontextprotocol/server-filesystem     @modelcontextprotocol/server-memory     @modelcontextprotocol/server-sequential-thinking; do
     npm install -g "$mcp_npm_pkg" || echo "    [WARN] Optional npm package skipped: $mcp_npm_pkg"
   done
 
@@ -57,9 +58,13 @@ if [[ "$STAGE_AGENTS_AND_REPOS" -eq 1 ]]; then
   uv pip install --python "$SSD_ROOT/envs/mlflow-mcp/bin/python" "mlflow[mcp]>=3.15" || \
     uv pip install --python "$SSD_ROOT/envs/mlflow-mcp/bin/python" "mlflow[mcp]" || true
 
-  # Isolated Jupyter MCP Server (datalayer/jupyter-mcp-server — uses MCP SDK v2)
+  # Isolated Jupyter MCP Server (datalayer/jupyter-mcp-server — uses MCP SDK v2; httpx is imported lazily)
   [[ -d "$SSD_ROOT/envs/jupyter-mcp" ]] || uv venv "$SSD_ROOT/envs/jupyter-mcp" --python 3.12
-  uv pip install --python "$SSD_ROOT/envs/jupyter-mcp/bin/python" jupyter-mcp-server || true
+  uv pip install --python "$SSD_ROOT/envs/jupyter-mcp/bin/python" jupyter-mcp-server httpx || true
+
+  # Isolated SQLite MCP Server (PyPI mcp-server-sqlite — isolated from agents venv MCP SDK)
+  [[ -d "$SSD_ROOT/envs/sqlite-mcp" ]] || uv venv "$SSD_ROOT/envs/sqlite-mcp" --python 3.12
+  uv pip install --python "$SSD_ROOT/envs/sqlite-mcp/bin/python" mcp-server-sqlite || true
 
   # Fortran Language Server (for VS Code fortran-lang.linter-gfortran + Serena offline)
   uv tool install --python 3.12 fortls || true

@@ -31,6 +31,7 @@ def load_module(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, str(path))
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -532,6 +533,12 @@ def check_regression_guards() -> None:
     assert "mcp-server-memory" in s14 and "mcp-server-sequential-thinking" in s14
     assert 'git -C "$SSD_ROOT/workspace" init' in s14 and "chore: initialize workspace repository" in s14
     assert "NEMOCHONK_TOOL_ID_MODE" in s14 and "llm_trace_proxy.py" in s14
+    assert s14.count('":memory:", "--read-write"') == 3, "duckdb-datasets :memory: requires --read-write in all 3 MCP configs"
+    assert '$SSD_ROOT/envs/sqlite-mcp/bin/mcp-server-sqlite' in s14 and '$NPM_CONFIG_PREFIX/bin/mcp-server-sqlite' not in s14
+
+    mcp_test_mod = load_module(PYTHON_DIR / "tools/test_all_mcps_verbose.py", "test_all_mcps_verbose")
+    assert mcp_test_mod._pick_arg_name({"properties": {"sql": {"type": "string"}}, "required": ["sql"]}, ("sql", "query"), "query") == "sql"
+    assert mcp_test_mod._pick_arg_name({"properties": {"query": {"type": "string"}}, "required": ["query"]}, ("sql", "query"), "sql") == "query"
 
     s12 = (STAGES_DIR / "12_lean_mcp_and_search.sh").read_text(encoding="utf-8")
     assert "lean-explore-mcp" in s12 and '"lean-explore[local]" "mcp>=1.10,<2.0"' in s12 and '"mcp>=2.0" lean-lsp-mcp' in s12
@@ -540,6 +547,8 @@ def check_regression_guards() -> None:
 
     s08 = (STAGES_DIR / "08_agents_and_repos.sh").read_text(encoding="utf-8")
     assert "-DGPU_TARGETS=" in s08 and "-DLLAMA_CURL=OFF" not in s08
+    assert "jupyter-mcp-server httpx" in s08, "jupyter-mcp venv must explicitly install httpx alongside jupyter-mcp-server"
+    assert "@modelcontextprotocol/server-sqlite" not in s08 and "envs/sqlite-mcp" in s08 and "mcp-server-sqlite" in s08
 
     print("[PASS] All MCP SDK, Node binary, Lean split-venv, git-repo, ROCm CMake & strict9 regression guards passed")
 

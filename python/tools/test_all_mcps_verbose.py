@@ -104,7 +104,7 @@ SERVER_PEDAGOGY: dict[str, dict[str, str]] = {
     },
     "sqlite-local": {
         "role": "Direct SQLite table/schema inspection against local databases (e.g. mlflow.db or Optuna study DBs).",
-        "protocol": "Local Node.js stdio subprocess (mcp-server-sqlite).",
+        "protocol": "Local Python stdio subprocess (/srv/lab/envs/sqlite-mcp/bin/mcp-server-sqlite).",
     },
     "zotero-local": {
         "role": "Local Zotero library search & citation retrieval (requires Zotero Desktop running with local API enabled).",
@@ -478,12 +478,33 @@ def run_tool_check(
     return text
 
 
+def _pick_arg_name(
+    schema: dict[str, Any] | None,
+    preferred: tuple[str, ...],
+    default: str,
+) -> str:
+    """Resolve the argument key from a tool's JSON inputSchema (handles MCP server version differences)."""
+    if not isinstance(schema, dict):
+        return default
+    props = schema.get("properties")
+    req = schema.get("required") or []
+    if isinstance(props, dict):
+        for cand in preferred:
+            if cand in props:
+                return cand
+        for r in req:
+            if isinstance(r, str) and r in props:
+                return r
+    return default
+
+
 def run_server_functional_tests(
     server_name: str,
     session: StdioMcpSession,
     tool_names: list[str],
     report: ServerReport,
     allow_writes: bool = False,
+    tool_schemas: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     """Dispatch deep, domain-specific functional tests tailored to each MCP server."""
     tset = set(tool_names)
@@ -704,11 +725,16 @@ def run_server_functional_tests(
             )
 
     elif server_name == "duckdb-datasets":
-        q_tool = next((t for t in tool_names if t.lower() in {"query", "read_query", "execute_query", "run_query"}), None)
+        q_tool = next((t for t in tool_names if t.lower() in {"execute_query", "query", "read_query", "run_query"}), None)
         if q_tool:
+            sql_arg = _pick_arg_name(
+                (tool_schemas or {}).get(q_tool),
+                ("sql", "query", "statement"),
+                "sql" if q_tool.lower() == "execute_query" else "query",
+            )
             run_tool_check(
                 session, report, f"In-memory DuckDB SQL query ({q_tool})", q_tool,
-                {"query": "SELECT 40 + 2 AS answer, version() AS duckdb_ver;"},
+                {sql_arg: "SELECT 40 + 2 AS answer, version() AS duckdb_ver;"},
                 "Confirms zero-copy DuckDB SQL engine executes analytical queries offline.",
                 expect_substrings=["42"],
             )
@@ -903,6 +929,11 @@ def test_stdio_mcp(
         tools = (tools_resp.get("result") or {}).get("tools") or []
         report.tools_count = len(tools)
         report.tool_names = [str(t.get("name", "")) for t in tools]
+        tool_schemas = {
+            str(t.get("name", "")): (t.get("inputSchema") or {})
+            for t in tools
+            if isinstance(t, dict)
+        }
         print(f"    {green('[PASS]')} Discovered {len(tools)} tool(s) in {tools_ms:.1f} ms:")
         for t in tools[:25]:
             desc = " ".join(str(t.get("description") or "").split())[:90]
@@ -912,7 +943,10 @@ def test_stdio_mcp(
         report.checks.append(CheckResult("MCP tools/list discovery", "PASS", tools_ms, f"{len(tools)} tools"))
 
         print(f"\n  {bold('Phase 3 — Deep Functional & Negative/Security Tool Calls')}")
-        run_server_functional_tests(name, session, report.tool_names, report, allow_writes=allow_writes)
+        run_server_functional_tests(
+            name, session, report.tool_names, report,
+            allow_writes=allow_writes, tool_schemas=tool_schemas,
+        )
 
     except Exception as exc:
         optional_companion = {"jupyter", "zotero-local", "blender"}

@@ -64,7 +64,7 @@ offgrid-postllm-research-lab/
      - `/srv/lab/envs/lean-mcp` -> `lean-lsp-mcp` (`mcp>=2.0`)
      - `/srv/lab/envs/lean-explore-mcp` -> `lean-explore[local]` (`mcp>=1.10,<2.0`, `HF_HOME`, `HF_HUB_OFFLINE=1`)
    - Local Loogle warmup in Stage 12 sends real JSON-RPC `initialize` -> `lean_loogle` (never `--loogle-local --help`).
-3. **Node MCP servers offline:** Never use `npx --offline` in Kilo Code configs (`memory`, `sequential-thinking`, `sqlite-local`). Always invoke `["$NODE_BIN", "$NPM_CONFIG_PREFIX/bin/mcp-server-*"]` directly, with `MEMORY_FILE_PATH="$SSD_ROOT/workspace/kilo_memory.json"`.
+3. **Node & SQLite MCP servers offline:** Never use `npx --offline` in Kilo Code configs (`memory`, `sequential-thinking`). Invoke Node MCPs directly as `["$NODE_BIN", "$NPM_CONFIG_PREFIX/bin/mcp-server-*"]` with `MEMORY_FILE_PATH="$SSD_ROOT/workspace/kilo_memory.json"`. `sqlite-local` uses the isolated Python PyPI `mcp-server-sqlite` venv (`$SSD_ROOT/envs/sqlite-mcp/bin/mcp-server-sqlite`, since `@modelcontextprotocol/server-sqlite` does not exist on npm).
 4. **`git-repo` MCP:** Stage 14 initializes `$SSD_ROOT/workspace` as a Git repository with `.gitignore` (`mlflow.db*`, `mlflow.log`, `logs/`, `kilo_memory.json`, `__pycache__/`, `*.pyc`, `.venv/`) and an initial commit so `mcp-server-git` passes immediately.
 5. **NemoChonk Mistral v15 `Unexpected tool call id` protection (`llm_trace_proxy.py`):**
    - `llm_trace_proxy.py` is configured in `~/.config/kilo/kilo.jsonc` as a **model provider** (`"provider"."local-llama-traced"` -> `http://127.0.0.1:8081/v1`), **NOT** an MCP server.
